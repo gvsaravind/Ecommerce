@@ -13,15 +13,16 @@ import uuid
 import razorpay
 client = razorpay.Client(auth=("rzp_test_SzpzzMA7RLXN7K", "hrxTVJD3o9mWMc9h8yv6o5cx"))
 from datetime import timedelta
-# from reportlab.platypus import(SimpleDocTemplate,Table,TableStyle,Paragraph,Spacer)
-# from reportlab.lib import colors
-# from reportlab.lib.styles import getSampleStyleSheet
-# from reportlab.lib.pagesizes import A4
-# from reportlab.platypus.flowables import HRFlowable
+from reportlab.platypus import(SimpleDocTemplate,Table,TableStyle,Paragraph,Spacer)
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.lib.pagesizes import A4
+from reportlab.platypus.flowables import HRFlowable
 from werkzeug.utils import secure_filename #user to check secured filename or not
 import os
-mydb=connection.MySQLConnection(user='root',host='localhost',password='Aravind@3103',db='ecommerce')
+mydb=connection.MySQLConnection(user='flaskuser',host='localhost',password='password',db='ecomdb')
 app=Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app,x_proto=1,x_host=1)
 app.permanent_session_lifetime=timedelta(days=1)
 CORS(app,supports_credentials=True)
 app.secret_key='Code123'
